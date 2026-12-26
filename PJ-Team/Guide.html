@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>工程ノート ｜ 共同編集試験ガイド</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.85 "Yu Gothic UI",Meiryo,sans-serif;color:#173752;background:#edf3f6}main,header div{max-width:980px;margin:auto;padding:24px}header{background:#132e46;color:white;border-bottom:4px solid #16988a}h1,h2,h3{line-height:1.45;margin:8px 0 12px}h1{font-size:27px}h2{font-size:21px}h3{font-size:16px;color:#12645e;margin-top:20px}a{color:#006d68}header a{display:inline-block;padding:6px 16px;background:#e1fff5;border-radius:8px;text-decoration:none;font-weight:bold}section{margin-bottom:18px;background:white;padding:24px;border:1px solid #d8e2e9;border-radius:12px}nav{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 16px}em{color:#0a7c73;font-style:normal;font-weight:bold;margin-right:10px}aside{background:#fff4df;border-left:4px solid #e8a038;padding:12px 16px}p,ol,ul{margin:8px 0 14px}li{margin-bottom:6px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #dfe6ea;text-align:left;vertical-align:top}th{background:#f0f6f9}td:first-child{width:25%;font-weight:600}code{background:#edf3f6;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}.route{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;font-size:13px}.route b{padding:7px;background:#e4f4f0;border:1px solid #c5dfd9;border-radius:6px}summary{cursor:pointer;color:#00695e}tr,aside,h2{break-inside:avoid}h2,h3{break-after:avoid}@media print{body{font-size:10pt}header,section{background:white;color:#173752}main,section{padding:4px;border:none}nav,header a{display:none}}
+</style>
+<header><div>工程ノート　／　共同編集試作 0.1<h1>まず2人で、更新が届くことを確かめる</h1><a href="PJ-Team.html" target="_blank">共同編集画面を開く ↗</a></div></header>
+<main><nav><a href="#quick">2タブデモ</a><a href="#build">共有ブック作成</a><a href="#connect">各PCの接続</a><a href="#test">2人の確認表</a><a href="#error">復旧・制約</a></nav>
+<section id="quick"><h2><em>01</em>Excelなしで操作を体験する</h2>
+<aside>実験用の版です。今の計画は元のPJ.htmlでJSON保存し、試験には架空データを使ってください。VBAとOneDriveを通した実機の共同編集は未確認です。ZIPに自動実行するマクロブックは含まれていません。</aside>
+<ol><li>ZIPをすべて展開し、<a href="PJ-Team.html" target="_blank">PJ-Team.html</a> を同じPCのEdge、同じプロファイルで2タブ開きます。現行版とは別の自動保存領域です。</li>
+<li>1人目の表示名を入れ、「2タブデモ」をクリック。新しいルーム名と番号 <b>1</b> を指定し、サンプルの初期登録を確認します。「デモ接続中」まで待ちます。</li>
+<li>2タブ目は別の表示名、同じルーム名、番号 <b>2</b> を入力。共有計画に切り替えます。2ウィンドウを並べれば反映を見比べられます。</li>
+<li>1人目が #2 の進捗メモを開いたままにし、2人目の上部に「編集中 #2」が出たら同じメモを開いてみます。次に1人目がメモを保存し、2人目で再確認します。</li></ol>
+<p>デモではブラウザ内の localStorage を使います。Excelへの接続、OneDriveへの送信、他のPCとの通信は行いません。ルーム名を変えると新しい試験になります。デモ記録は切断後もブラウザ内に残ります。</p></section>
+<section id="build"><h2><em>02</em>共有ブックを作る人だけの作業</h2>
+<p>Windows・日本語版デスクトップExcel for Microsoft 365・Edgeを使用します。VBAファイルは日本語Windows向けのCP932です。VBAを実行できる環境と、対象ブックの編集権限が必要です。既存の業務ブックには取り込まないでください。</p>
+<ol><li>デスクトップ版Excelで新しい空白ブックを開き、まずローカルに「Excel マクロ有効ブック（*.xlsm）」として <code>PJ-Pilot.xlsm</code> の名前で保存します。</li>
+<li><b>Alt＋F11</b> でVisual Basic Editorを開き、左側の <b>VBAProject (PJ-Pilot.xlsm)</b> を選びます。プロジェクト一覧は Ctrl＋R で表示できます。「ファイル」→「ファイルのインポート」（Ctrl＋M）から、展開した <code>PJBridge.bas</code> を1回だけ選びます。</li>
+<li>標準モジュールに PJBridge があることを確認します。「デバッグ」→「VBAProject のコンパイル」を実行し、エラーのないことを確認して Ctrl＋S。Alt＋Q でExcelへ戻ります。エラーが出た場合は運用を止め、エラー文と対象行を控えます。</li>
+<li><b>Alt＋F8 → PJ_Setup → 実行</b>。確認後に PJ_Team と PJ_Log の2シートができます。保存して閉じます。初期化は1ブック1回です。</li>
+<li>この完成したxlsmだけをチームが編集できるOneDrive／Teamsの共有先へ配置し、同じファイルへのリンクを試験者2人に共有します。1人ずつブックのコピーを作ると同期されません。番号1と2を事前に割り当てます。</li></ol>
+<aside>マクロやローカルフォルダーへの書き込みが社内設定で禁止されている場合は、設定を緩めず管理者にご確認ください。VBAプロジェクトへのプログラムによるアクセス許可は不要です。</aside></section>
+<section id="connect"><h2><em>03</em>各PCで接続する</h2>
+<div class="route"><b>Edge の操作画面</b>↔<b>PCごとの専用フォルダー</b>↔<b>Excel VBA</b>↔<b>OneDrive上の同一ブック</b></div>
+<ol><li>最初に1番の利用者だけが共有リンクから <b>デスクトップアプリで開く</b> を選びます。Excelの「自動保存」がオンで、読み取り専用でないことを確認します。Web版ではVBAが動きません。</li>
+<li>Alt＋F8 → <b>PJ_Start</b> を実行し、自分の専用番号を入力。各PCで、OneDriveの同期対象外の個人用ローカルフォルダーを選びます。親フォルダーの下に <code>PJ-01-年月日-時分秒</code> 形式の新しいフォルダーを作ります。表示された場所を控えてOKを押します。</li>
+<li>Edgeで各自の <code>PJ-Team.html</code> を開きます。初期登録の1番はこの時点で登録する計画を用意します。同梱サンプルがそのまま使えます。必要なら「読込」で練習用の <code>examples/plan.json</code> を選びます。</li>
+<li>表示名を入力して「Excel 接続」。先ほど作成された <b>PJ-01-… フォルダー自体</b>を選び、そこへの読み書きだけを許可します。親フォルダーやOneDriveを選ばないでください。初回は計画名と件数を確認して登録します。</li>
+<li>Excel側の反映を待ちます。Alt＋F8 → <b>PJ_Check</b> でブックID、出力回数、記録セル数を確認できます。Excelの保存完了と、2台目の同じブックへの記録反映を確認します。</li>
+<li>2番は同じ共有リンクで開き、同様に自分のPCで PJ_Start、番号2、専用フォルダーの選択、Edge接続を行います。表示される計画名を確認します。2番で初期登録はできません。両画面に相手の名前が表示されたら次の試験へ進みます。</li></ol>
+<p>接続後はExcelを開いたままにします。Excelの最小化は可能です。セル編集やダイアログでVBAが待機することがあります。設定やタスクの編集はEdgeで行い、PJ_Log は手動編集、ソート、削除をしないでください。</p>
+<h3>作業を終えるとき</h3><p>未反映・競合がないことと相手側で最終更新が見えることを確認 → 「計画を保存」でJSONを保管 → 「切断」 → Excelで Alt＋F8 → <b>PJ_Stop</b> → 自動保存と同期の完了を確認してブックを閉じます。切断後は接続前の下書きに戻ります。次回は同じブックで PJ_Start から開始します。</p></section>
+<section id="test"><h2><em>04</em>2人での受入試験</h2>
+<p>まずサンプルで、1番と2番を別PCに割り当てます。比較は実際に相手の画面で行ってください。「Excel反映済み」は手元のブックからの読み戻しまでです。</p>
+<table><tr><th>操作</th><th>確認する結果</th></tr>
+<tr><td>接続</td><td>同じブックID・計画名・件数。両画面で相手の名前が見えること。</td></tr>
+<tr><td>選択と編集中</td><td>1番がガントで行を選ぶと、2番側の対象が黄色。1番が編集画面を開くとオレンジ。2番側の通知後に同じタスクの編集を開始すると警告が出ること。</td></tr>
+<tr><td>別々の作業</td><td>1番が #2 の進捗メモを更新し、2番が #4 の担当者を更新。両方で両方の変更が残ること。編集画面で受信が保留されたら入力を控え、閉じてから再確認。</td></tr>
+<tr><td>同じ作業</td><td>試験データ限定。通知より先に2台で同一タスクを編集した場合、事前警告または「履歴・競合」に保留内容が出ること。警告が出たら無理に保存を続けないこと。</td></tr>
+<tr><td>日程の再計算</td><td>1番で日数を変更。2番でも後続の日程が変わり、担当者フィルターやズームは個別に残ること。</td></tr>
+<tr><td>切断・復帰</td><td>両者の保存と停止後に同じ共有ブックへ再接続し、変更内容が一致すること。PJ_Stop 後の応答停止中は新規の保存が制限されること。</td></tr></table>
+<p>結果が一致しなければそこで試験を止めます。20人用に番号を設けていますが、20人での運用保証はありません。実効性の検証は2人から段階的に行ってください。</p></section>
+<section id="error"><h2><em>05</em>競合・保管・障害対応</h2>
+<h3>同じタスクの更新が重なったとき</h3>
+<p>「履歴・競合」で保留された値を確認し、必要な内容を控えます。画面で暫定採用された値を確認したら、1人が「現在の表示内容を採用」を実行します。相手への反映を確認後、保留側から必要な内容を手動で追記してください。保留案は履歴に残ります。競合の自動統合や以前の版への自動復元は行いません。</p>
+<table><tr><th>表示・現象</th><th>対処</th></tr>
+<tr><td>フォルダーが見つからない</td><td>Excelで PJ_Check を実行し、最新の専用フォルダー内に PJ-State.txt があるか確認します。PJ_Start 最後のメッセージを閉じ、Excelのセル編集中なら確定します。</td></tr>
+<tr><td>反映待ち・受信保留</td><td>Excelが操作待ちでないか、自動保存がオンか、ネット接続があるか確認。別の変更を受信中に編集中の内容は上書きしません。必要な入力を控え、編集を閉じて再入力します。</td></tr>
+<tr><td>同じ番号の警告</td><td>同じ番号のタブを閉じて、他人の番号を使わないでください。正しい利用者の接続が停止していることを確認後、45秒以上待って再接続します。</td></tr>
+<tr><td>同期停止・記録不足</td><td>両端で編集を中止し各自のJSONと専用フォルダーを保管。Excelの保存状態と共有ブックの版を確認し、最新の正しい計画を合意してから再開してください。履歴を手動で消さないでください。</td></tr></table>
+<h3>試作版の境界</h3><ul>
+<li>利用者番号は1〜20。表示名は自己申告で本人認証ではありません。ブック閲覧者は全計画・履歴にアクセスできます。担当者フィルターはアクセス制御ではありません。</li>
+<li>Excelの列A〜Tを利用者別に割り当て、2行目に状態、4行目以降に変更記録を追記します。セルは機械読取用で、通常のタスク表が必要な場合はEdgeのCSV出力を使います。VBAは約3秒、Edgeは約1.5秒ごとに確認します。通信やバックグラウンド制限による遅れがあります。</li>
+<li>編集通知は最長約45秒で期限切れ。未受信・同じ番号の同時利用・PC時刻のずれ・オフラインでは完全な排他を保証できません。ブックやローカルの同期記録が失われた場合、競合検出も保証できません。</li>
+<li>原則としてタスク単位で版を照合します。同じタスクの別項目も競合します。追加・削除・階層変更は並び順も共有します。更新順は論理番号、利用者番号、記録IDの順。複数のタスクをまとめた操作は一括で採否を決めます。履歴は増え続けるため長期利用には追加設計が必要です。</li>
+<li>各PCに PJ-State.txt、PJ-Send.txt が残ります。内容は復元できる形式で暗号化していません。最新のバックアップと反映を確認し、作業終了後は社内規程に従って保管または削除します。未送信の更新を次の接続へ自動移行する機能はありません。</li></ul>
+<h3>検証記録</h3>
+<p>Edgeで2画面を使ったデモ、模擬の受け渡しファイルによる競合・長文の分割・復帰テスト、Excel 16.0の空ブックでの長文セル入出力を確認。VBAの取り込み・コンパイルと実行、実際のEdgeフォルダー許可、OneDrive・別PC間の共同編集は導入環境での確認が必要です。</p>
+<p>開発者は Node.js 24 で <code>node tests/protocol.mjs</code> を実行し、模擬の共有記録による試験を再現できます。通常利用にNode.jsは不要です。</p></section></main></html>
