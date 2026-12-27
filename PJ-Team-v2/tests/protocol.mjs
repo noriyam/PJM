@@ -9,7 +9,7 @@ const store=new Map()
 function make(slot){
  let elems={},alerts=[],raw=''
  function el(id){return elems[id]??={value:'',checked:false,clientHeight:500,clientWidth:1230,hidden:true,open:false,querySelector:()=>null}}
- let dir={async getFileHandle(file){
+ let dir={async queryPermission(){return 'granted'},async getFileHandle(file){
  return {async getFile(){
  if(file==='PJ-State.txt')return {lastModified:Date.now(),text:async()=>['PJTEAM-1|B1|'+slot+'|S'+slot+'|'+tick+'|1',...Object.values(peers),...state,'END|'+tick].join('\r\n')+'\r\n'}
  if(!raw){let e=new Error();e.name='NotFoundError';throw e}
@@ -27,7 +27,7 @@ function make(slot){
  peers[slot]=slot+'|'+lines.shift()
  for(let l of lines){assert(l.length<=21000&&/^[\x20-\x7e]+$/.test(l));let rec=slot+'|'+l;if(!state.includes(rec))state.push(rec)}
  tick++}
- return {run,el,alerts,transfer,join:()=>run('joinSession(false)'),poll:()=>run('teamTick()'),task:i=>run('view.map.get('+i+')'),get errors(){return run('pilot.bad')}}}
+ return {run,el,alerts,transfer,join:()=>run('joinSession(false)'),poll:()=>run('teamTick()'),task:i=>run('view.map.get('+i+')'),get errors(){return run('pilot.bad')},get sent(){return raw},set sent(v){raw=v}}}
 const a=make(1),b=make(2)
 await a.join()
 assert(a.run('pilot.pending'),a.alerts.join('|')+a.errors)
@@ -76,4 +76,24 @@ let big=make(4);big.run("apply({...p,t:Array.from({length:500},(_,i)=>({i:i+1,n:
 assert.equal(big.run('p.t.length'),500)
 assert(big.run("eventLines({seed:p,id:'test'}).length")>1)
 console.log('PASS: protocol simulation, presence, multi-part Unicode, parallel changes, conflicts, recovery, 500 tasks')
+const d=make(5)
+await d.join()
+assert(d.run('remembered.slot===5'))
+await d.run('sendState(pilot.conn,true)')
+assert(d.sent.endsWith('%22ts%22%3A0%7D\nEND'))
+d.run("pilot.conn=null;showDirectoryPicker=()=>{throw Error('unexpected picker')}")
+await d.join()
+assert(d.run('pilot.conn.slot===5'))
+await d.run('sendState(pilot.conn,true)')
+d.run('pilot.conn=null')
+let unsent=d.sent.replace('\nEND','\nE|missing|0|1|abc\nEND')
+d.sent=unsent
+await d.join()
+assert(!d.run('pilot.conn')&&d.alerts.at(-1).includes('未反映'))
+assert.equal(d.sent,unsent)
+d.sent='incomplete'
+await d.join()
+assert(!d.run('pilot.conn')&&d.alerts.at(-1).includes('不完全'))
+assert.equal(d.sent,'incomplete')
+console.log('PASS: reconnect without picker, exit marker, unconfirmed and damaged records kept')
 

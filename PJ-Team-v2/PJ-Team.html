@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><title>共同編集試作 ｜ 工程ノート | PJ管理</title>
+<!doctype html><html lang=ja><meta charset=utf-8><title>共同編集 0.2 ｜ 工程ノート | PJ管理</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#19334b;font:14px "Yu Gothic UI",sans-serif}header,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#132e46;color:white;padding:17px max(12px,1.5%)}b{font-size:19px}main{margin:24px max(12px,1.5%)}button,input,select{font:inherit;border:1px solid #ccd7df;background:white;color:inherit;border-radius:7px;padding:8px;max-width:100%}button{cursor:pointer;color:#21445b;font-weight:600}button:hover{border-color:#00988c;background:#effaf8}.primary,.primary:hover{background:#087f77;color:white;border-color:transparent}section{margin:18px 0}article,section>div,dialog{background:white;border:1px solid #dde5eb;border-radius:13px;overflow:hidden}section>div{flex:1;padding:16px;color:#557084}strong{display:block;font-size:23px;color:#163850;margin-top:5px}article{margin:18px 0}.row{padding:15px 19px}.push{margin-left:auto}.scroll{overflow:auto}#gantt{display:flex;flex-direction:column;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);scroll-margin-top:6px}#gantt>.row{flex:none}#grid{min-height:0;flex:0 1 auto}#grid td{padding-block:2px;line-height:18px}#grid th{padding-block:4px}#grid .fold{line-height:16px}#network>.row,#gantt>.row{row-gap:5px;column-gap:8px;padding-block:6px}#network>.row label{margin:0}article .row :is(button,input,select),#tree button{padding-block:5px}#network .keys{padding:0;gap:14px;margin-left:10px;row-gap:4px}#network .sub{background:#f8fafc}#network #hint,#notice #hint{font-size:12px;padding-block:5px!important}#stats{gap:8px;margin:8px 0}#stats>div{padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}#stats strong{font-size:17px;margin:0}main{margin-block:12px}main>article{margin:10px 0}svg{display:block;background:radial-gradient(#dde5eb 1px,transparent 1px) 0 0/16px 16px #fafcfe}g{cursor:pointer}g:hover rect:first-child{stroke:#009e92;stroke-width:2}table{border-spacing:0;font-size:13px;white-space:nowrap;width:100%}td,th{padding:10px;border-top:1px solid #e6ecf0;text-align:left}th{background:#eff4f8;position:sticky;top:0;z-index:2;color:#526d80}td:first-child,th:first-child{position:sticky;left:0;background:white;z-index:1;min-width:165px}th:first-child{z-index:3;background:#eff4f8}tbody tr{cursor:pointer}tbody tr:hover td{background-color:#eefaf9}.day{padding:6px 0;text-align:center;min-width:34px;border-left:1px solid #e7edf2;font-size:11px}.bar{position:absolute;height:13px;top:6px;border-radius:5px;overflow:hidden;background:#acdedb}.late{color:#bb452c}small{color:#627c8d}dialog{width:460px;max-height:95vh;overflow:auto;padding:24px;color:inherit}dialog::backdrop{background:#10294177}label{display:block;margin:10px 0}dialog input:not([type=checkbox]){display:block;width:100%;margin-top:4px}#pred{max-height:145px;overflow:auto}#name{font-size:21px;font-weight:bold;width:300px}footer{line-height:2;color:#587084}h2{margin:0 0 16px}
 .wire{cursor:pointer;stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke}.wire:hover{stroke:#dc644d66}.port:hover circle{fill:#174865}#graph{min-height:130px}#hint button{padding:3px 10px;margin-left:12px}#grid td:first-child{max-width:240px;text-overflow:ellipsis;overflow:hidden}[hidden]{display:none!important}#graph svg{user-select:none;touch-action:pan-x pan-y}g[data-id]{cursor:move}g[data-id] text[data-k]{cursor:text}text[data-k]:hover{fill:#008578;text-decoration:underline}.port{cursor:crosshair}#quick{position:absolute;z-index:10;background:white;box-shadow:0 5px 23px #10294130;border:1px solid #008578;border-radius:9px;padding:8px;display:flex;align-items:center;gap:6px}#one{width:165px}#tree{align-self:flex-start;display:flex;gap:6px;flex:1 1 210px;min-width:0;overflow-x:auto;align-items:center;scrollbar-width:thin}#tree::-webkit-scrollbar{height:6px}#tree::-webkit-scrollbar-thumb{background:#b9c9d5;border-radius:6px}#tree button{flex:none;white-space:nowrap;font-size:13px;padding:8px 10px}#tree:empty{display:none}.tools{align-items:flex-start;gap:8px;padding-bottom:9px}.tools>button{white-space:nowrap;padding-inline:7px}#tree .off{background:#e9eff4;color:#567}#marks{display:flex;gap:8px;overflow:auto}#marks button{white-space:nowrap;border-left:4px solid #775aba}#marks .late{border-color:#c45032}#dlg label{margin:5px 0}#dlg input{padding:6px}#menu{position:fixed;z-index:30;background:white;padding:6px;border-radius:10px;box-shadow:0 6px 32px #19334b35;border:1px solid #ccd7df}#menu button{display:block;width:100%;text-align:left;border:none}.hierPort{cursor:crosshair}.hierPort:hover circle{fill:#473481;stroke-width:3}#grid tr:focus{outline:none}#grid tr:focus td{background-color:#edf9f8}#grid .fold{display:inline-block;width:24px;text-align:center;padding:2px 0;margin-right:4px;color:#356366}#grid th:first-child,#grid td:first-child{min-width:225px}#grid tr{scroll-margin-top:55px}.chosen{outline:2px solid #087f77;outline-offset:-2px;background:#d4f4ef!important}text.chosen{fill:#04756e;font-weight:700}summary{cursor:pointer;padding:16px 20px}#graph{height:780px;max-height:780px;background:#fafcfe}#graph svg{max-width:none}#zoom{width:95px}#graph .halo{display:none;pointer-events:none}#graph .picked .halo{display:block}#graph .picked>rect:first-of-type{fill:#e0f1ff}#grid tr.picked td{background-color:#e0f1ff!important;box-shadow:inset 0 1px #76b7f8,inset 0 -1px #76b7f8}#grid tr.picked td:first-child{border-left:5px solid #1669d3;color:#104e93;font-weight:700}#grid tr.picked .bar{outline:2px solid #1669d3;outline-offset:2px}#grid tr.picked td.chosen{outline:2px solid #1669d3}#graph .picked text.chosen{fill:#104e93}#graph .picked .halo{stroke:#1669d3}.treeSwitch{cursor:pointer}.treeSwitch:hover circle,.treeSwitch:hover rect{fill:#b69adb}.keys{padding:9px 18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:#3c5972}.sample{display:inline-block;width:30px;border-top:3px solid #708da4;vertical-align:middle;margin-right:6px}.via{border-top:3px dashed #24698e}.kin{border-top:3px dotted #8651b0}
@@ -57,8 +57,8 @@
 #peopleList small{margin-left:auto;white-space:nowrap}
 #people #clearPeople{border:none;color:#087f77;font-size:12px;padding-inline:3px}
 #teamBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#e1efef;border:1px solid #b5d4d1;border-radius:10px;padding:6px 10px;margin-bottom:8px}#teamName{width:115px}#teamBar b,#teamDot{font-size:13px;margin:0}#teamBar a{color:#15635b;margin-left:auto}#teamBar button,#teamBar input{padding:5px 9px}#teamDot.ready{color:#06685a}#teamDot.sending{color:#9a600a}#teamDot.warn{color:#af3425}#teamUsers{font-size:13px;color:#77460b}#historyBox{width:640px}#historyBody pre{white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto}#historyBody summary{padding:10px;border-bottom:1px solid #dde6ee}.conflictBox{background:#fdece4;padding:12px;margin:12px 0}#grid tr.peerLook td:first-child{background:#fff3ba!important}#grid tr.peerBusy td:first-child{background:#ffd4ae!important;box-shadow:inset 4px 0 #cd5800}#graph .peerLook>rect:first-of-type{fill:#fff3ba!important}#graph .peerBusy>rect:first-of-type{fill:#ffdfbb!important;stroke:#c45c04;stroke-width:3}header button:disabled{opacity:.45;cursor:default}</style>
-<header><b>◩　工程ノート　共同編集試作</b><button id=newPlan class=push onclick="fresh()">新規</button><button id=loadPlan onclick="file.click()">読込</button><input type=file hidden id=file accept=".json,.csv"><button onclick="save(false)">計画を保存</button><button onclick="save(true)">CSV出力</button></header>
-<main><div id="teamBar"><input id="teamName" placeholder="表示名" maxlength="24" aria-label="共同編集の表示名"><button class="primary" id="joinTeam" onclick="joinSession(false)">Excel 接続</button><button id="tryTeam" onclick="joinSession(true)">2タブデモ</button><button id="leaveTeam" hidden onclick="leaveSession()">切断</button><button id="journalBtn" hidden onclick="journal()">履歴・競合</button><b id="teamWho">未接続・個人用の下書き</b><strong id="teamDot"></strong><span id="teamUsers"></span><a href="Guide.html" target="_blank" rel="noopener">接続手順</a></div>
+<header><b>◩　工程ノート　共同編集 0.2</b><button id=newPlan class=push onclick="fresh()">新規</button><button id=loadPlan onclick="file.click()">読込</button><input type=file hidden id=file accept=".json,.csv"><button onclick="save(false)">計画を保存</button><button onclick="save(true)">CSV出力</button></header>
+<main><div id="teamBar"><input id="teamName" placeholder="表示名" maxlength="24" aria-label="共同編集の表示名"><button class="primary" id="joinTeam" onclick="joinSession(false)">Excel 接続</button><button id="otherDir" hidden onclick="joinSession(false,true)">接続先を変更</button><button id="tryTeam" onclick="joinSession(true)">2タブデモ</button><button id="leaveTeam" hidden onclick="leaveSession()">切断</button><button id="journalBtn" hidden onclick="journal()">履歴・競合</button><b id="teamWho">未接続・個人用の下書き</b><strong id="teamDot"></strong><span id="teamUsers"></span><a href="Guide.html" target="_blank" rel="noopener">接続手順</a></div>
 <dialog id="historyBox"><button style="float:right" onclick="$('historyBox').close()">閉じる</button><h2>更新履歴と競合</h2><small>同じ版からの変更は記録順・利用者番号で暫定採用します。保留内容を確認してから採否を決めてください。履歴はExcelにも残ります。</small><div id="historyBody"></div></dialog><div class=compact><label>プロジェクト名<input id=name aria-label=プロジェクト名></label><label>開始日<input type=date id=start></label><label>判定日<input type=date id=asof></label><section id=stats></section><button class=primary onclick="edit()">＋ タスク追加</button></div>
 <article id=network><div class=row><b>01　ネットワーク図</b><div class="filterPair"><button id="netOwner" class="ownerPicker" aria-haspopup="dialog" aria-controls="people" onclick="openPeople(this)">担当者：全員</button><select id="netDone" aria-label="完了状態" onchange="filterTasks(person,this.value)"><option value="all">状態：すべて</option><option value="open">未完了</option><option value="done">完了</option></select><button id="netClear" title="担当者と完了状態の絞り込みを解除" onclick="filterTasks(null,'all')">解除</button><small id="netCount" aria-live="polite"></small></div><div class=keys><span><i class=sample></i>直接の接続</span><span><i class="sample via"></i>子タスク経由（クリックで展開）</span><span><i class="sample kin"></i>選択中の親子関係</span><span style="color:#c45032">━ クリティカルパス</span></div><button class=push onclick="$('gantt').scrollIntoView()">ガントへ ↓</button></div><div class=row style="padding-top:0"><input id=find placeholder="ID・名前・担当・部署・WBS・メモ" oninput="optionsList()"><select id=pick style="width:230px" onchange="jump(+this.value)"></select><label><input id=near type=checkbox onchange="scopeChange()">直前・直後だけ表示</label><label><input id=chain type=checkbox onchange="scopeChange(true)">前後の全チェーン</label><button onclick="scaleBy(.8)">−</button><select id=zoom onchange="setZoom(+this.value)"><option value="3">300%</option><option value="2">200%</option><option value="1.5">150%</option><option value="1.25">125%</option><option selected value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option><option value=".25">25%</option></select><button onclick="scaleBy(1.25)">＋</button><button onclick="fitGraph()">全体表示</button><button id=undo onclick="back()">接続を元に戻す</button></div><div class="row tools" style="padding-top:0"><select id=mode onchange="jump(selected)"><option value="free">自由配置</option><option value="dept">部署別レーン</option><option value="wbs">WBS別レーン</option></select><button onclick="resetXY()">自動整列</button><button onclick="foldAll(true)">WBSを折りたたむ</button><button onclick="foldAll(false)">WBSをすべて展開</button><button onclick="collapseRows(true)">子タスクを折りたたむ</button><button onclick="collapseRows(false)">子タスクをすべて展開</button><div id=tree></div></div><div id=notice></div><div id=netEmpty class=emptyView hidden>表示するタスクがありません。絞り込み条件や表示範囲をご確認ください。</div><div class=scroll id=graph tabindex="-1" oncontextmenu="contextMenu(event)"></div><div class="row sub"><small>青枠はガントと共通の選択タスク。Esc で解除 ／ 右クリックで追加・親子設定 ／ 丸ボタンで選択・ドラッグ　＋ 後続　↑ 親　↓ 子　／ 実線をクリックで接続解除</small><small class=push id=status></small></div><div id=hint style="padding:9px 19px;background:#e2f4f1;color:#11645c"></div></article><div id=marks></div>
 <article id=gantt><div class=row><b>02　ガントチャート</b><div id=timeControls><button id=less title="日程を縮小" onclick="ganttScale(scaleIndex-1)">－</button><button id=period title="標準の100%に戻す" onclick="ganttScale(8)">日表示 100%</button><button id=more title="日程を拡大" onclick="ganttScale(scaleIndex+1)">＋</button></div><small>ダブルクリックで詳細 ／ F2 で選択項目を編集　│ 濃色は進捗率　│ 青線は判定日　│ 灰色の線は基準計画</small><button class=push onclick="baseline()">現計画を基準に設定</button><button onclick="focusDate()">判定日へ</button><button onclick="$('network').scrollIntoView()">図へ ↑</button></div><div class=row style="padding-top:0"><button onclick="collapseRows(true)">子タスクを折りたたむ</button><button onclick="collapseRows(false)">すべて展開</button><div class="filterPair"><button id="chartOwner" class="ownerPicker" aria-haspopup="dialog" aria-controls="people" onclick="openPeople(this)">担当者：全員</button><select id="chartDone" aria-label="完了状態" onchange="filterTasks(person,this.value)"><option value="all">状態：すべて</option><option value="open">未完了</option><option value="done">完了</option></select><button id="chartClear" title="担当者と完了状態の絞り込みを解除" onclick="filterTasks(null,'all')">解除</button><small id="chartCount" aria-live="polite"></small></div><small>縮尺　Ctrl＋ホイール・ピンチ・テンキー ±　｜　横移動　Shift＋ホイール　｜　階層　Tab / Shift＋Tab　｜　↑↓ 行移動　Esc 解除</small></div><div id=chartEmpty class=emptyView hidden>表示するタスクがありません。絞り込み条件や表示範囲をご確認ください。</div><div id=grid class=scroll oncontextmenu="contextMenu(event,true)"></div><div id=dateScroll tabindex="0" role="region" aria-label="ガントチャートの日付を横スクロール"><div></div></div></article>
@@ -981,7 +981,7 @@ function teamStatus(){
 let c=pilot.conn
 $('joinTeam').hidden=$('tryTeam').hidden=!!c
 $('leaveTeam').hidden=$('journalBtn').hidden=!c
-$('teamName').disabled=!!c
+$('teamName').disabled=!!c;$('otherDir').hidden=!!c||!remembered
 $('teamWho').textContent=c?(c.demo?'ローカル実験':'Excel')+' ／ '+c.slot+'番 '+c.name:'未接続・個人用の下書き'
 $('newPlan').disabled=$('loadPlan').disabled=!!c;if(!c){$('teamDot').textContent='';$('teamUsers').textContent='';return}
 pilotMark()
@@ -1057,7 +1057,47 @@ acceptSnapshot(c,incoming)
 await sendState(c)
 }catch(e){pilot.bad=e.message||'同期エラー'}
 finally{pilot.busy=false;teamStatus()}}
-async function joinSession(demo){
+const prefKey='pj-team2:'+ (typeof location==='undefined'?'test':location.pathname)
+let remembered=null,joining=false
+function useCache(record){
+remembered=record
+$('joinTeam').textContent=record?'前回の接続先へ（'+record.slot+'番）':'Excel 接続'
+$('otherDir').hidden=!!pilot.conn||!record
+}
+function directoryStore(record){
+return new Promise((resolve,reject)=>{
+let req=indexedDB.open('PJTeamLocal-v2',1)
+req.onupgradeneeded=()=>req.result.createObjectStore('folders')
+req.onerror=req.onblocked=()=>reject(Error('保存領域を利用できません'))
+req.onsuccess=()=>{
+let db=req.result
+try{
+let tx=db.transaction('folders',record?'readwrite':'readonly')
+let store=tx.objectStore('folders'),op=record?store.put(record,prefKey):store.get(prefKey)
+tx.oncomplete=()=>{db.close();resolve(op.result)}
+tx.onabort=()=>{db.close();reject(tx.error)}
+}catch(e){db.close();reject(e)}
+}
+})}
+async function restoreLocal(){
+try{$('teamName').value=localStorage.getItem(prefKey)||''}catch{}
+try{let r=await directoryStore()
+if(!joining&&!pilot.conn&&r?.dir&&r.book&&r.slot)useCache(r)
+}catch{}}
+async function rememberLocal(c){
+try{localStorage.setItem(prefKey,c.name)}catch{}
+let record={dir:c.dir,book:c.book,slot:c.slot}
+useCache(record)
+try{await directoryStore(record)}catch{if(pilot.conn===c)$('teamWho').title='この環境では接続先を次回まで保存できません。'}
+}
+async function joinSession(demo,choose=false){
+if(joining||pilot.conn||pilot.busy)return
+joining=true
+try{await connectTeam(demo,choose)}finally{joining=false}}
+restoreLocal()
+
+
+async function connectTeam(demo,choose){
 let name=$('teamName').value.trim()
 if(!name){$('teamName').focus();alert('表示名を入力してください。');return}
 if(pilot.conn||pilot.busy)return
@@ -1072,9 +1112,15 @@ check(Number.isInteger(slot)&&slot>=1&&slot<=20,'番号は1〜20です。')
 Object.assign(c,{book:room,prefix:'pj-sim.'+encodeURIComponent(room)+'/',session:c.client,slot})
 }else{
 check(!!window.showDirectoryPicker,'この環境でフォルダー選択を利用できません。デスクトップ版Edgeで開いてください。')
-c.dir=await showDirectoryPicker({mode:'readwrite',id:'pj-bridge'})
+if(remembered&&!choose){
+c.dir=remembered.dir
+try{let options={mode:'readwrite'}
+if(await c.dir.queryPermission(options)!=='granted'&&await c.dir.requestPermission(options)!=='granted')throw Error()
+}catch{throw Error('前回のフォルダーを開けません。「接続先を変更」で選び直してください。')}
+}else c.dir=await showDirectoryPicker({mode:'readwrite',id:'pj-bridge'})
 }
 let state=await readState(c)
+if(!demo&&!choose&&remembered)check(state.book===remembered.book&&state.slot===remembered.slot,'前回のブックまたは番号と一致しません。「接続先を変更」で選び直してください。')
 check(!state.partial,'受信が終わるまでお待ちください。')
 Object.assign(c,{book:state.book,slot:state.slot,session:state.session,auto:state.auto})
 check(!state.peers.some(u=>u.slot===c.slot&&Date.now()-u.ts<45000),'この番号は使用中です。別の番号を使うか、45秒後に再試行してください。')
@@ -1082,6 +1128,7 @@ if(!demo){
 let prev=''
 try{prev=await (await c.dir.getFileHandle('PJ-Send.txt')).getFile().then(f=>f.text())}catch(e){if(e.name!=='NotFoundError')throw e}
 let old=prev.split('\n')
+if(prev)check(old[0].startsWith('PJTEAM-1|'+c.book+'|'+c.slot+'|')&&old[1]?.startsWith('S|')&&old.at(-1)==='END'&&old.slice(2,-1).every(l=>l.startsWith('E|')),'前回の通信記録が不完全です。フォルダーを退避して確認してください。')
 if(old[1]?.startsWith('S|')){
 let u=JSON.parse(decodeURIComponent(old[1].slice(2)))
 check(Date.now()-u.ts>=45000,'同じフォルダーに接続中のEdgeがあります。')
@@ -1096,14 +1143,14 @@ pilot.conn=c;pilot.state=base;pilot.last=Date.now();pilot.version='';pilot.sent=
 selected=source=parentSource=scopeId=0;person=null;completion='all';closed.clear();folded.clear()
 if(!base.doc){pilot.pending=eventFor({seed:structuredClone(p)});eventLines(pilot.pending)}
 else acceptSnapshot(c,state)
-teamStatus();await teamTick()
-}catch(e){pilot.conn=null;pilot.pending=null;teamStatus();if(e.name!=='AbortError')alert(e.message)}}
+teamStatus();await teamTick();if(!demo&&!pilot.bad)await rememberLocal(c)
+}catch(e){pilot.conn=null;pilot.pending=null;teamStatus();if(e.name!=='AbortError')alert(e.name==='NotFoundError'?'通信ファイルがありません。Excelで「共同編集開始」を押し、「接続先を確認」に表示されたフォルダーを選んでください。':e.message)}}
 async function leaveSession(){
 let c=pilot.conn
 if(!c||pilot.busy){alert('通信が終わってから再度お試しください。');return}
 if(pilot.pending){if(!confirm('未反映の変更があります。現在のJSONをダウンロードして切断しますか？ 再接続する前に共有側を確認してください。'))return;save(false)}
 pilot.busy=true
-try{if(!pilot.bad&&!pilot.pending)await sendState(c,true)}catch{}finally{pilot.busy=false}
+try{if(!pilot.bad&&!pilot.pending){let now=await readState(c);check(now.session===c.session&&now.book===c.book&&now.slot===c.slot,'接続先が変わりました。');await sendState(c,true)}}catch(e){alert('切断通知を送れませんでした。通信ファイルは残ります。'+e.message)}finally{pilot.busy=false}
 pilot.conn=null;pilot.pending=null;pilot.peers=[];pilot.staged=null;pilot.state=null
 location.reload()}
 function journal(){
